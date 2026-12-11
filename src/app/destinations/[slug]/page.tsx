@@ -1,4 +1,6 @@
 import { notFound } from "next/navigation";
+import { canonicalUrl } from "@/lib/site-seo";
+import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import Navbar from "@/components/Navbar";
@@ -77,7 +79,6 @@ const destinations = {
     },
 };
 
-import { Metadata } from "next";
 
 export function generateStaticParams() {
     return Object.keys(destinations).map((slug) => ({
@@ -93,16 +94,19 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const { slug } = await params;
     const country = destinations[slug as keyof typeof destinations];
 
-    if (!country) {
+    if (!Object.hasOwn(destinations, slug) || !country) {
         return {
             title: "Destination Not Found",
         };
     }
 
+    const url = canonicalUrl(`/destinations/${encodeURIComponent(slug)}`);
     return {
         title: country.title,
         description: country.description,
+        alternates: { canonical: url },
         openGraph: {
+            url,
             title: `${country.title} | OrvitasGlobal`,
             description: country.description,
             images: [

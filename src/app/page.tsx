@@ -2,6 +2,20 @@ import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Footer from "@/components/Footer";
 import DestinationCard from "@/components/DestinationCard";
+import { canonicalUrl } from "@/lib/site-seo";
+import type { Metadata, ResolvingMetadata } from "next";
+
+export async function generateMetadata(
+  _props: unknown,
+  parent: ResolvingMetadata,
+): Promise<Metadata> {
+  const { openGraph } = await parent;
+  const url = canonicalUrl("/");
+  return {
+    alternates: { canonical: url },
+    openGraph: { ...openGraph, url },
+  };
+}
 
 export default function Home() {
   const destinations = [

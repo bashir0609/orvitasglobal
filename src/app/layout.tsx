@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SITE_ORIGIN } from "@/lib/site-seo";
 import { Inter, Outfit } from "next/font/google";
 import "./globals.css";
 
@@ -13,7 +14,7 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://orvitasglobal.com"),
+  metadataBase: new URL(SITE_ORIGIN),
   title: {
     default: "OrvitasGlobal | Premier Student Consultancy",
     template: "%s | OrvitasGlobal",
@@ -22,7 +23,6 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://orvitasglobal.com",
     siteName: "OrvitasGlobal",
     title: "OrvitasGlobal | Premier Student Consultancy",
     description: "Expert guidance for students aspiring to study in the UK, Europe, Canada, and Australia.",
